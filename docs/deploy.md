@@ -13,7 +13,12 @@ only needs to be set on Vercel. CORS only matters for direct browser calls such 
 2. Copy the **direct** connection string (turn off "Pooled connection"). Prisma
    migrations do not work through the pooler. It looks like
    `postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require`.
-3. Keep it private. Never commit it.
+   With the Neon CLI, `neon env pull` writes it to `.env.local` as
+   `DATABASE_URL_UNPOOLED` (the pooled one is `DATABASE_URL`). Use the unpooled value
+   for Render's `DATABASE_URL`: the API is a long-running server, and Prisma does not
+   work well through the pooler without extra flags.
+3. Keep it private. Never commit it. Note: `apps/api/.env` overrides environment
+   variables when running inside the repo, so local runs always use the local database.
 
 ## 2. Create tables and seed data (once, from your machine)
 

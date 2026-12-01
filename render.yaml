@@ -12,7 +12,8 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 22
-      # Neon connection string — set in the Render dashboard, never committed.
+      # Neon DIRECT connection string (DATABASE_URL_UNPOOLED from `neon env pull`;
+      # host has no "-pooler"). Set in the Render dashboard, never committed.
       - key: DATABASE_URL
         sync: false
       # Browser origin allowed by CORS (the Vercel site URL).
