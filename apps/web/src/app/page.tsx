@@ -25,16 +25,19 @@ import Hero from "@/presentation/components/Hero";
 import SkillsSection from "@/presentation/components/SkillsSection";
 import AiWorkflowSection from "@/presentation/components/AiWorkflowSection";
 import ProjectsSection from "@/presentation/components/ProjectsSection";
+import ExperienceSection from "@/presentation/components/ExperienceSection";
 import ContactSection from "@/presentation/components/ContactSection";
 
-import { fetchProfile, fetchSkillGroups, fetchProjects } from "@/lib/api";
+import { fetchProfile, fetchSkillGroups, fetchProjects, fetchExperience, fetchEducation } from "@/lib/api";
 
 export default async function HomePage() {
   // Fetch all data in parallel for best performance.
-  const [profile, skillGroups, projects] = await Promise.all([
+  const [profile, skillGroups, projects, experience, education] = await Promise.all([
     fetchProfile(),
     fetchSkillGroups(),
     fetchProjects(),
+    fetchExperience(),
+    fetchEducation(),
   ]);
 
   // Graceful fallback if the API is unreachable or the DB is empty.
@@ -64,6 +67,7 @@ export default async function HomePage() {
       <SkillsSection skillGroups={skillGroups} />
       <AiWorkflowSection />
       <ProjectsSection projects={projects} />
+      <ExperienceSection experience={experience} education={education} />
       <ContactSection profile={profile} />
 
       {/* Back-to-top button */}

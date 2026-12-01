@@ -98,3 +98,23 @@ export interface Post {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface Experience {
+  id: string;
+  company: string;
+  role: string;
+  employment: string;
+  location: string;
+  period: string;
+  highlights: string[];
+  order: number;
+}
+
+export interface Education {
+  id: string;
+  school: string;
+  degree: string;
+  location: string;
+  period: string | null;
+  order: number;
+}

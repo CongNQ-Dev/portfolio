@@ -16,6 +16,7 @@ import { SkillsModule } from './infrastructure/modules/skills.module';
 import { ProjectsModule } from './infrastructure/modules/projects.module';
 import { RoadmapModule } from './infrastructure/modules/roadmap.module';
 import { PostsModule } from './infrastructure/modules/posts.module';
+import { ResumeModule } from './infrastructure/modules/resume.module';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { PostsModule } from './infrastructure/modules/posts.module';
     ProjectsModule,
     RoadmapModule,
     PostsModule,
+    ResumeModule,
   ],
 })
 export class AppModule {}
