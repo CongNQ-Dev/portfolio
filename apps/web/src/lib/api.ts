@@ -27,6 +27,8 @@ import type {
   Project,
   RoadmapPhase,
   Post,
+  Experience,
+  Education,
 } from '@/types';
 
 // API_URL is read server-side only (not prefixed with NEXT_PUBLIC_).
@@ -75,4 +77,12 @@ export async function fetchPosts(): Promise<Post[]> {
 
 export async function fetchPostBySlug(slug: string): Promise<Post | null> {
   return get<Post>(`/api/posts/${slug}`);
+}
+
+export async function fetchExperience(): Promise<Experience[]> {
+  return (await get<Experience[]>('/api/experience')) ?? [];
+}
+
+export async function fetchEducation(): Promise<Education[]> {
+  return (await get<Education[]>('/api/education')) ?? [];
 }

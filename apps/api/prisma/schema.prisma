@@ -120,3 +120,28 @@ model Post {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 }
+
+// ─── Experience & Education ──────────────────────────────────────────────────
+model Experience {
+  id         String   @id @default(cuid())
+  company    String
+  role       String
+  employment String   // "Full-time · Hybrid", "Contract · Remote"
+  location   String
+  period     String   // "April 2025 – Present"
+  highlights String[] // one line per project worked on
+  order      Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Education {
+  id        String   @id @default(cuid())
+  school    String
+  degree    String
+  location  String
+  period    String?
+  order     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -25,3 +25,5 @@ export const SKILL_GROUP_REPOSITORY = Symbol('ISkillGroupRepository');
 export const PROJECT_REPOSITORY = Symbol('IProjectRepository');
 export const ROADMAP_REPOSITORY = Symbol('IRoadmapRepository');
 export const POST_REPOSITORY = Symbol('IPostRepository');
+export const EXPERIENCE_REPOSITORY = Symbol('IExperienceRepository');
+export const EDUCATION_REPOSITORY = Symbol('IEducationRepository');

@@ -23,7 +23,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Nguyen Quoc Cong — Portfolio",
   description:
-    "Mobile & Full Stack Developer specialising in Flutter, React Native, and modern web technologies.",
+    "Full Stack Developer specialising in Flutter, React Native, and modern web technologies.",
   openGraph: {
     type: "website",
     locale: "en_US",

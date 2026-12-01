@@ -17,7 +17,7 @@ import { fetchProfile } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "Resume — Nguyen Quoc Cong",
-  description: "CV / Resume of Nguyen Quoc Cong, Mobile & Full Stack Developer.",
+  description: "CV / Resume of Nguyen Quoc Cong, Full Stack Developer.",
 };
 
 export default async function CvPage() {

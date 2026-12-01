@@ -24,6 +24,8 @@ async function main() {
   console.log("Seeding database...");
 
   // ── 1. Delete everything in dependency order ──────────────────────────
+  await prisma.experience.deleteMany();
+  await prisma.education.deleteMany();
   await prisma.post.deleteMany();
   await prisma.roadmapResource.deleteMany();
   await prisma.roadmapPhase.deleteMany();
@@ -36,7 +38,7 @@ async function main() {
   await prisma.profile.create({
     data: {
       name: "Cong Nguyen",
-      title: "A Mobile & Full Stack Developer",
+      title: "A Full Stack Developer",
       yearsExp: 4,
       email: "congnguyen.working@gmail.com",
       github: "https://github.com/CongNQ-Dev",
@@ -65,11 +67,13 @@ async function main() {
       name: "Backend",
       order: 2,
       skills: [
-        { name: "FastAPI",       iconPath: "/icons/fastapi.svg", iconBg: "#0d1f1c", order: 1 },
-        { name: "ASP.NET Core",  iconPath: "/icons/dotnet.svg",  iconBg: "#1a1030", order: 2 },
-        { name: "PHP",           iconPath: "/icons/php.svg",     iconBg: "#1e1730", order: 3 },
-        { name: "WebSocket",     iconPath: null, iconBg: "#0d2020", iconText: "WS",   iconColor: "#00d4aa", order: 4 },
-        { name: "REST API",      iconPath: null, iconBg: "#2d1010", iconText: "REST", iconColor: "#e74c3c", order: 5 },
+        { name: "Go (Echo, GORM)", iconPath: null, iconBg: "#0d2026", iconText: "Go",  iconColor: "#00ADD8", order: 1 },
+        { name: "GraphQL",       iconPath: null, iconBg: "#260d1f", iconText: "GQL",  iconColor: "#E10098", order: 2 },
+        { name: "FastAPI",       iconPath: "/icons/fastapi.svg", iconBg: "#0d1f1c", order: 3 },
+        { name: "ASP.NET Core",  iconPath: "/icons/dotnet.svg",  iconBg: "#1a1030", order: 4 },
+        { name: "PHP",           iconPath: "/icons/php.svg",     iconBg: "#1e1730", order: 5 },
+        { name: "WebSocket",     iconPath: null, iconBg: "#0d2020", iconText: "WS",   iconColor: "#00d4aa", order: 6 },
+        { name: "REST API",      iconPath: null, iconBg: "#2d1010", iconText: "REST", iconColor: "#e74c3c", order: 7 },
       ],
     },
     {
@@ -93,6 +97,8 @@ async function main() {
         { name: "VNPT eKYC",   iconPath: null, iconBg: "#0d1f10", iconText: "eKYC", iconColor: "#43a047", order: 4 },
         { name: "Face Recognition", iconPath: null, iconBg: "#1f0d0d", iconText: "FACE", iconColor: "#FF7043", order: 5 },
         { name: "Speech to Text",   iconPath: null, iconBg: "#1a0020", iconText: "STT",  iconColor: "#9c27b0", order: 6 },
+        { name: "AWS ECS",          iconPath: null, iconBg: "#1f1500", iconText: "AWS",  iconColor: "#FF9900", order: 7 },
+        { name: "Docker",           iconPath: null, iconBg: "#0d1830", iconText: "DKR",  iconColor: "#2496ED", order: 8 },
       ],
     },
     {
@@ -106,6 +112,8 @@ async function main() {
         { name: "JavaScript",  iconPath: "/icons/javascript.svg",  iconBg: "#1f1c00", order: 5 },
         { name: "Java",        iconPath: "/icons/java.svg",        iconBg: "#1a1200", order: 6 },
         { name: "C / C++",     iconPath: "/icons/cplusplus.svg",   iconBg: "#0d1826", order: 7 },
+        { name: "Go",          iconPath: null, iconBg: "#0d2026", iconText: "Go",    iconColor: "#00ADD8", order: 8 },
+        { name: "Swift",       iconPath: null, iconBg: "#26130d", iconText: "Swift", iconColor: "#F05138", order: 9 },
       ],
     },
     {
@@ -117,6 +125,9 @@ async function main() {
         { name: "shadcn/ui",  iconPath: null, iconBg: "#1a1a1a", iconText: "shad", iconColor: "#ffffff", order: 3 },
         { name: "Ant Design", iconPath: "/icons/antdesign.svg", iconBg: "#0d1530", order: 4 },
         { name: "Redux",      iconPath: "/icons/redux.svg",     iconBg: "#1a0d26", order: 5 },
+        { name: "Next.js",    iconPath: null, iconBg: "#1a1a1a", iconText: "Next", iconColor: "#ffffff", order: 6 },
+        { name: "SWR",        iconPath: null, iconBg: "#1a1a1a", iconText: "SWR",  iconColor: "#ffffff", order: 7 },
+        { name: "Zustand",    iconPath: null, iconBg: "#1f1500", iconText: "ZUS",  iconColor: "#f5a623", order: 8 },
       ],
     },
     {
@@ -127,6 +138,8 @@ async function main() {
         { name: "Claude Code",    iconPath: "/icons/anthropic.svg",     iconBg: "#1a0f00", order: 2 },
         { name: "OpenClaw",       iconPath: "/icon-openclaw.svg",       iconBg: "#1a0505", order: 3 },
         { name: "MCP",            iconPath: null, iconBg: "#0a1520", iconText: "MCP", iconColor: "#61DAFB", order: 4 },
+        { name: "Codex",          iconPath: null, iconBg: "#0d1a1a", iconText: "CDX", iconColor: "#10a37f", order: 5 },
+        { name: "graphify",       iconPath: null, iconBg: "#1a0d26", iconText: "GFY", iconColor: "#b388ff", order: 6 },
       ],
     },
   ];
@@ -153,7 +166,63 @@ async function main() {
 
   // ── 4. Projects ────────────────────────────────────────────────────────
   // Data copied verbatim from the PROJECTS object in legacy/index.html.
+  // Newest first. `order` is assigned from array position when inserting.
   const projects = [
+    {
+      slug: "bump",
+      tag: "Flutter · Go · Next.js · iOS & Android",
+      name: "BUMP — Video Content App",
+      desc: "Video content platform with a Flutter mobile app, Go backend, and Next.js admin. Work spans player and subscription reliability, idempotent reward flows, admin campaign tooling, and deployment on AWS ECS.",
+      tech: ["Flutter", "Riverpod", "Go", "Echo", "GORM", "GraphQL", "Next.js", "TypeScript", "MySQL", "AWS ECS"],
+      featuresLabel: "Highlights",
+      features: [
+        "Mobile (Flutter): fixed player defects (duplicate player on deep link, Android audio focus, orientation lock on resume); guarded coin-purchase, subscription and account-deletion flows against simultaneous taps; corrected subscription renewal dates by payment store; hardened REST/GraphQL clients against ID-token and offline failures.",
+        "Backend (Go): fixed a favourite-season deadlock with a single upsert; made the daily-bonus gacha idempotent on retry; added coin-vs-price validation to episode purchase; built admin endpoints (online DDL migrations, Swagger) for GFR pickup campaigns.",
+        "Admin (Next.js, React, TypeScript): built the GFR pickup campaign page (picker, reorder, diff confirmation before save, permission-based menu); fixed a season-tab filter race (SWR key).",
+        "Pre-backend (Go): signed the CloudFront cookie once and reused it until near expiry.",
+      ],
+      links: [
+        { label: "App Store", href: "https://apps.apple.com/app/id1630710367" },
+        { label: "CH Play",   href: "https://play.google.com/store/apps/details?id=com.emole.bump" },
+      ],
+      type: "company",
+      iconPath: "/icon-bump.jpg",
+      visualVariant: "v5",
+    },
+    {
+      slug: "bump-ai-harness",
+      tag: "AI Workflow · Claude Code · Codex",
+      name: "BUMP — AI Harness for a Multi-Repo Product",
+      desc: "AI Flow consolidated as v1.0.0 into the BUMP superproject spanning mobile, backend, admin and pre-backend repos. A single /aiflow <TICKET-ID> command drives a ticket through intake, spec, plan, implementation, review, test cases and a Draft PR across every repo it touches.",
+      tech: ["Claude Code", "Codex", "Python", "Git submodules", "MCP"],
+      featuresLabel: "Highlights",
+      features: [
+        "Reworked the flow from a standalone demo repo into a superproject layout; ticket docs ship in the owning repo's PR, with cross-linked PRs; migrated the wiki and adapted the knowledge-graph builder.",
+        "Wrote the repo-level rules in AGENTS.md (single source for Claude Code and Codex): per-push confirmation, no direct commits to base branches, secret-safety, and Draft → CI review → Ready gating.",
+        "Extended the Python tooling: ticket status board, wiki and knowledge-graph builders, OKF validator, cross-repo ticket lookup; added unit tests, a semantic-versioned changelog and EN/JA guides.",
+      ],
+      links: [],
+      type: "company",
+      iconPath: "/icon-bump.jpg",
+      visualVariant: "v6",
+    },
+    {
+      slug: "h1t-sdlc-harness",
+      tag: "AI Workflow · Claude Code skills · React Native",
+      name: "H¹T SDLC Harness — Spec-Driven Workflow",
+      desc: "An auditable, resumable SDLC harness built around the H¹T React Native codebase: 17 Claude Code skills and 18 slash commands, one per phase, each with an explicit input/output contract so one phase's output is the next phase's input.",
+      tech: ["Claude Code skills", "MCP", "OKF wiki", "React Native", "TDD"],
+      featuresLabel: "Highlights",
+      features: [
+        "Artifacts stored as a ~160-file Open Knowledge Format wiki with cited sources, atomic ID allocation and a human verify gate (draft → stable).",
+        "Ticket-intake front door (via MCP) that routes tickets to the story chain or a bug-fix fast track; used end to end on real tickets H1T_APP-1195, -1197 and -1200, from intake through TDD runs to final review.",
+        "Ran a brownfield ingest of the existing app into an as-is architecture, a technology stack and 9 feature pages; authored technical designs to keep credentials out of tracked source, rotate exposed credentials and disable debug instrumentation in release builds.",
+      ],
+      links: [],
+      type: "company",
+      iconPath: "/icon-h1t.webp",
+      visualVariant: "v6",
+    },
     {
       slug: "h1t",
       tag: "React Native · iOS & Android",
@@ -342,8 +411,8 @@ async function main() {
     },
   ];
 
-  for (const p of projects) {
-    await prisma.project.create({ data: p });
+  for (const [i, p] of projects.entries()) {
+    await prisma.project.create({ data: { ...p, order: i + 1 } });
   }
   console.log("  Projects created:", projects.length);
 
@@ -489,6 +558,53 @@ async function main() {
     });
   }
   console.log("  Roadmap phases created:", phases.length);
+
+  // ── 5b. Experience & Education (from resume) ───────────────────────────
+  const experience = [
+    {
+      company: "Shift Asia",
+      role: "Full Stack Engineer",
+      employment: "Full-time · Hybrid",
+      location: "Ho Chi Minh City, Vietnam",
+      period: "April 2025 – Present",
+      highlights: [
+        "BUMP — Video Content App (Flutter · Riverpod · Go · Echo · GORM · GraphQL · Next.js · MySQL · AWS ECS)",
+        "BUMP — AI Harness for a Multi-Repo Product (Claude Code · Codex · Python · Git submodules)",
+        "H¹T SDLC Harness — Spec-Driven Workflow for the H¹T App (Claude Code skills · OKF wiki · React Native)",
+        "H¹T — Office Seat Reservation App (React Native · iOS & Android)",
+        "UP-T Web — Japanese Custom Merchandise Platform (PHP · MySQL)",
+        "UP-T Talent — Idol Event Management App (Flutter · iOS & Android)",
+        "UP-T Talk — Fan Engagement App (Flutter · iOS & Android)",
+      ],
+    },
+    {
+      company: "Futurify",
+      role: "Full Stack Engineer",
+      employment: "Contract · Remote",
+      location: "Vietnam",
+      period: "February 2023 – April 2025",
+      highlights: [
+        "Beaverly — AI-Powered SR&ED Platform (Python · FastAPI · React · TypeScript)",
+        "HR Web — eOffice HR Management System (React · TypeScript · ASP.NET Core)",
+        "HD Saison — Consumer Loan Platform (Flutter · iOS & Android)",
+        "Ziip Campus — Bus Tracking & Student Attendance (Flutter · iOS & Android)",
+        "Driver Booking App (Flutter · iOS & Android)",
+      ],
+    },
+  ];
+  for (const [i, e] of experience.entries()) {
+    await prisma.experience.create({ data: { ...e, order: i + 1 } });
+  }
+  await prisma.education.create({
+    data: {
+      school: "FPT University",
+      degree: "Bachelor of Science, Software Engineering",
+      location: "Ho Chi Minh City, Vietnam",
+      period: null,
+      order: 1,
+    },
+  });
+  console.log("  Experience + education created");
 
   // ── 6. Sample Blog Posts ───────────────────────────────────────────────
   const posts = [
