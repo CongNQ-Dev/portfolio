@@ -1,0 +1,20 @@
+# Render Blueprint — deploys the NestJS API (apps/api) as a free web service.
+# Docs: docs/deploy.md
+services:
+  - type: web
+    name: portfolio-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build --workspace=apps/api
+    # Apply pending migrations, then start the server.
+    startCommand: npm run db:deploy --workspace=apps/api && npm run start --workspace=apps/api
+    healthCheckPath: /api/profile
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      # Neon connection string — set in the Render dashboard, never committed.
+      - key: DATABASE_URL
+        sync: false
+      # Browser origin allowed by CORS (the Vercel site URL).
+      - key: CORS_ORIGIN
+        sync: false
