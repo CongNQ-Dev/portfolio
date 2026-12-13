@@ -102,7 +102,7 @@ export default async function CvPage() {
           org="Futurify"
           location="Vietnam"
           role="Full Stack Engineer — Contract · Remote"
-          date="February 2023 – April 2026"
+          date="February 2023 – April 2025"
         >
           <ProjectEntry title="Beaverly — AI-Powered SR&ED Platform" note="Python · FastAPI · React · TypeScript">
             <li>Built FastAPI backend with PostgreSQL/Supabase, async message queues, JWT auth, and Docker deployment</li>
